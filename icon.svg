@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b2e"/>
+      <stop offset="100%" stop-color="#3b1d1d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd76a"/>
+      <stop offset="100%" stop-color="#c97b18"/>
+    </linearGradient>
+    <linearGradient id="spirit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7ef9ff"/>
+      <stop offset="100%" stop-color="#2ea8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="46" fill="none" stroke="url(#spirit)" stroke-width="3" opacity="0.65"/>
+  <!-- Stylized Majapahit Sun / Surya -->
+  <polygon points="64,14 70,34 64,28 58,34" fill="url(#gold)"/>
+  <polygon points="64,114 70,94 64,100 58,94" fill="url(#gold)"/>
+  <polygon points="14,64 34,58 28,64 34,70" fill="url(#gold)"/>
+  <polygon points="114,64 94,58 100,64 94,70" fill="url(#gold)"/>
+  <!-- Stylized Keris blade -->
+  <path d="M64 26 C68 38, 56 48, 64 60 C72 72, 58 80, 64 94 L60 94 C54 80, 67 72, 59 60 C51 48, 63 38, 64 26 Z" fill="url(#spirit)"/>
+  <rect x="52" y="92" width="24" height="5" rx="2" fill="url(#gold)"/>
+  <rect x="60" y="97" width="8" height="12" rx="3" fill="#6b3e26"/>
+</svg>

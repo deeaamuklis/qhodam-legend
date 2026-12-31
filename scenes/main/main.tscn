@@ -1,0 +1,61 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/world/majapahit_village.tscn" id="2_world"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/player/isometric_camera.gd" id="4_cam"]
+[ext_resource type="PackedScene" path="res://scenes/khodam/khodam.tscn" id="5_khodam"]
+[ext_resource type="Script" path="res://scripts/skills/skill_manager.gd" id="6_skills"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.24, 0.42, 0.68, 1)
+sky_horizon_color = Color(0.84, 0.68, 0.54, 1)
+ground_bottom_color = Color(0.16, 0.14, 0.12, 1)
+ground_horizon_color = Color(0.42, 0.36, 0.28, 1)
+
+[sub_resource type="Sky" id="Sky_world"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 2
+sky = SubResource("Sky_world")
+ambient_light_source = 3
+ambient_light_energy = 0.65
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.76, 0.66, 0.56, 1)
+fog_density = 0.006
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, -0.492404, 0.413176, 0, 0.642788, 0.766044, -0.642788, -0.586824, 0.492404, 0, 18, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="MajapahitVillage" parent="." instance=ExtResource("2_world")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="IsometricCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.707107, -0.422618, 0.566898, 0, 0.801696, 0.597732, -0.707107, -0.422618, 0.566898, 14, 14.5, 19)
+projection = 1
+size = 16.5
+script = ExtResource("4_cam")
+target_path = NodePath("../Player")
+
+[node name="Khodam" parent="." instance=ExtResource("5_khodam")]
+
+[node name="SkillManager" type="Node" parent="."]
+script = ExtResource("6_skills")
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]

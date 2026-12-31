@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/spirit_monster.gd" id="1_spirit"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_spirit"]
+radius = 0.5
+height = 1.9
+
+[node name="SpiritMonster" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 22
+script = ExtResource("1_spirit")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("CapsuleShape3D_spirit")
+
+[node name="VisualRoot" type="Node3D" parent="."]
