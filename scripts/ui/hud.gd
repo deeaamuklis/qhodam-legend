@@ -197,12 +197,19 @@ func _on_skill_cooldown_updated(skill_id: String, remaining: float, _total: floa
 		return
 	var btn: Button = _skill_buttons[skill_id]
 	var cd_label: Label = _skill_cd_labels[skill_id]
+	var base_label: String = ""
+	if _skill_manager != null:
+		var s: SkillData = _skill_manager.get_skill(skill_id)
+		if s != null:
+			base_label = s.short_label
 	if remaining > 0.05:
 		btn.disabled = true
+		btn.text = ""
 		cd_label.visible = true
 		cd_label.text = "%.1f" % remaining
 	else:
 		btn.disabled = false
+		btn.text = base_label
 		cd_label.visible = false
 
 

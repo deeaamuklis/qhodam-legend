@@ -55,9 +55,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	var is_tap: bool = false
 
 	if event is InputEventScreenTouch and event.pressed:
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			return
 		screen_pos = event.position
 		is_tap = true
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			return
 		screen_pos = event.position
 		is_tap = true
 

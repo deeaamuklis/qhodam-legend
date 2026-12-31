@@ -115,7 +115,10 @@ func _find_target() -> Node3D:
 
 
 func _fire_spirit_bolt(enemy: Node3D) -> void:
-	visual_root.look_at(enemy.global_position + Vector3(0.0, 1.0, 0.0), Vector3.UP)
+	var aim_pos: Vector3 = enemy.global_position + Vector3(0.0, 1.0, 0.0)
+	var look_dir: Vector3 = aim_pos - global_position
+	if look_dir.length_squared() > 0.01 and absf(look_dir.normalized().dot(Vector3.UP)) < 0.99:
+		visual_root.look_at(aim_pos, Vector3.UP)
 	var proj := Projectile.new()
 	get_tree().current_scene.add_child(proj)
 	proj.global_position = global_position

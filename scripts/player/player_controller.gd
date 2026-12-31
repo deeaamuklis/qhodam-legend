@@ -34,7 +34,7 @@ var _keris_mat: StandardMaterial3D = null
 
 func _ready() -> void:
 	collision_layer = GameManager.COLLISION_PLAYER
-	collision_mask = GameManager.COLLISION_WORLD | GameManager.COLLISION_ENEMY
+	collision_mask = GameManager.COLLISION_WORLD | GameManager.COLLISION_ENEMY | GameManager.COLLISION_NPC
 	add_to_group("player")
 	GameManager.player = self
 	respawn_position = global_position
@@ -326,7 +326,7 @@ func _on_player_died() -> void:
 	is_dead = true
 	has_move_destination = false
 	GameManager.set_target(null)
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(2.0, false).timeout
 	if not is_instance_valid(self):
 		return
 	global_position = respawn_position

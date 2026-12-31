@@ -137,7 +137,7 @@ func _cast_dash_strike(s: SkillData) -> void:
 	if player.has_method("trigger_dash"):
 		player.trigger_dash(dir, 20.0, 0.22)
 	SkillVFX.spawn_ring_wave(get_tree().current_scene, player.global_position, 2.0, s.accent_color, 0.35)
-	await get_tree().create_timer(0.18).timeout
+	await get_tree().create_timer(0.18, false).timeout
 	if not is_instance_valid(player):
 		return
 	SkillVFX.spawn_burst_sphere(get_tree().current_scene, player.global_position + dir * 1.1 + Vector3(0.0, 1.0, 0.0), 1.4, s.accent_color, 0.25)
